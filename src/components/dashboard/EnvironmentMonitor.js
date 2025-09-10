@@ -1,5 +1,5 @@
 import React from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "./components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { 
   Thermometer, 
   Droplets, 
@@ -8,7 +8,7 @@ import {
   TrendingUp,
   TrendingDown
 } from "lucide-react";
-import { Skeleton } from "./components/ui/skeleton";
+import { Skeleton } from "../ui/skeleton";
 
 const VariableCard = ({ icon: Icon, title, value, unit, color, trend }) => (
   <div className={`p-4 rounded-lg ${color} bg-opacity-10 border border-opacity-20`}>

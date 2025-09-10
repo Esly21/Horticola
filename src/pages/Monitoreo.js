@@ -5,8 +5,8 @@ import {
   TipoVariable, 
   //Unidad,
   Siembra
-} from "./entities/all";
-import { Card, CardContent, CardHeader, CardTitle } from "./components/ui/card";
+} from "../entities/all";
+import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
 import { 
   Thermometer, 
   Droplets, 
@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { format } from "date-fns";
-import { Skeleton } from "./components/ui/skeleton";
+import { Skeleton } from "../components/ui/skeleton";
 
 // Helper para obtener el último valor de un tipo de variable
 const getLatestValue = (variables, tipoId, defaultValue) => {

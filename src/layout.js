@@ -1,30 +1,30 @@
-
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { createPageUrl } from "@/utils";
-import { 
-  LayoutDashboard, 
-  Sprout, 
-  Leaf, 
-  BarChart3, 
-  Bell, 
+import { createPageUrl } from "./utils";
+import {
+  LayoutDashboard,
+  Sprout,
+  Leaf,
+  BarChart3,
+  Bell,
   FileText,
   Settings,
   Menu,
   X,
-  User,
-  LogOut
+  User as UserIcon,
+  LogOut,
 } from "lucide-react";
-import { User as UserEntity } from "@/entities/User";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { getAuth, signOut } from "firebase/auth";
+import { Button } from "./components/ui/button";
+import { Badge } from "./components/ui/badge";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "./components/ui/dropdown-menu";
+import User from "./entities/User";
 
 const navigationItems = [
   {
@@ -82,7 +82,7 @@ export default function Layout({ children, currentPageName }) {
 
   const loadUser = async () => {
     try {
-      const userData = await UserEntity.me();
+      const userData = await User.me();
       setUser(userData);
     } catch (error) {
       console.log("User not authenticated");
@@ -91,7 +91,8 @@ export default function Layout({ children, currentPageName }) {
 
   const handleLogout = async () => {
     try {
-      await UserEntity.logout();
+      const auth = getAuth();
+      await signOut(auth);
       window.location.reload();
     } catch (error) {
       console.error("Error logging out:", error);
@@ -138,12 +139,12 @@ export default function Layout({ children, currentPageName }) {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="text-green-600">
-                  <User className="h-5 w-5" />
+                  <UserIcon className="h-5 w-5" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuItem>
-                  <User className="mr-2 h-4 w-4" />
+                  <UserIcon className="mr-2 h-4 w-4" />
                   {user.full_name}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
@@ -238,7 +239,7 @@ export default function Layout({ children, currentPageName }) {
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="w-full justify-start p-3 hover:bg-green-50">
                     <div className="w-10 h-10 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full flex items-center justify-center mr-3">
-                      <User className="w-5 h-5 text-white" />
+                      <UserIcon className="w-5 h-5 text-white" />
                     </div>
                     <div className="text-left flex-1">
                       <p className="font-medium text-gray-900 text-sm">{user.full_name}</p>
@@ -248,7 +249,7 @@ export default function Layout({ children, currentPageName }) {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="w-56">
                   <DropdownMenuItem>
-                    <User className="mr-2 h-4 w-4" />
+                    <UserIcon className="mr-2 h-4 w-4" />
                     Mi Perfil
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />

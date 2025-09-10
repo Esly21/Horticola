@@ -5,9 +5,9 @@ import {
   AsignaSiembra,
   EstadoSiembra,
   User as UserEntity
-} from "./entities/all";
-import { Button } from "./components/ui/button";
-import { Input } from "./components/ui/input";
+} from "../entities/all";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
 import { 
   Plus, 
   Search, 
