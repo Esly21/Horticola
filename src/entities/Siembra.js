@@ -1,40 +1,77 @@
-const Siembra = {
-  name:"Siembra",
-  type:"object",
-  properties: {
-    id_usuario: {
-      type: "string",
-      description: "ID del usuario responsable"
-    },
-    fecha_inicio: {
-      type: "string",
-      format: "date",
-      description: "Fecha de inicio de siembra"
-    },
-    fecha_cosecha: {
-      type: "string",
-      format: "date",
-      description: "Fecha estimada de cosecha"
-    },
-    inversion: {
-      type: "number",
-      description: "Inversión total"
-    },
-    notas: {
-      type: "string",
-      description: "Notas adicionales"
-    },
-    id_tamaño: {
-      type: "string",
-      description: "ID del tamaño"
-    },
-    id_estado_siembra: {
-      type: "string",
-      description: "ID del estado de siembra"
+import { db } from "../firebase";
+import {
+  collection,
+  getDocs,
+  addDoc,
+  doc,
+  getDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  where,
+  orderBy,
+} from "firebase/firestore";
+
+const collectionName = "siembras";
+const getCollection = () => collection(db, collectionName);
+
+export class Siembra {
+  /**
+   * Obtiene una lista de siembras, opcionalmente ordenada.
+   * @param {string|null} sortField Campo por el cual ordenar.
+   * @returns {Promise<Array<Object>>} Un array de objetos de siembra.
+   */
+  static async list(sortField = null) {
+    let q = getCollection();
+    if (sortField) {
+      q = query(q, orderBy(sortField));
     }
-  },
-  required: [
-    "id_usuario"
-  ]
+    const querySnapshot = await getDocs(q);
+    return querySnapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+  }
+
+  /**
+   * Crea una nueva siembra.
+   * @param {Object} data Los datos de la siembra a crear.
+   * @returns {Promise<string>} El ID del documento creado.
+   */
+  static async create(data) {
+    const docRef = await addDoc(getCollection(), data);
+    return docRef.id;
+  }
+
+  /**
+   * Obtiene una siembra por su ID.
+   * @param {string} id El ID del documento.
+   * @returns {Promise<Object|null>} El objeto de la siembra o null si no se encuentra.
+   */
+  static async get(id) {
+    const docRef = doc(getCollection(), id);
+    const docSnap = await getDoc(docRef);
+    if (docSnap.exists()) {
+      return { id: docSnap.id, ...docSnap.data() };
+    }
+    return null;
+  }
+
+  /**
+   * Actualiza una siembra existente.
+   * @param {string} id El ID del documento a actualizar.
+   * @param {Object} data Los nuevos datos.
+   */
+  static async update(id, data) {
+    const docRef = doc(getCollection(), id);
+    await updateDoc(docRef, data);
+  }
+
+  /**
+   * Elimina una siembra.
+   * @param {string} id El ID del documento a eliminar.
+   */
+  static async delete(id) {
+    const docRef = doc(getCollection(), id);
+    await deleteDoc(docRef);
+  }
 }
+
 export default Siembra;

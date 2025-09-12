@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
-//import { Alerta, Estado, Siembra } from "./entities/all";
-//import { Button } from "./components/ui/button";
+import { Alerta, Estado, Siembra } from "../entities/all";
+import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { 
   Bell, 
