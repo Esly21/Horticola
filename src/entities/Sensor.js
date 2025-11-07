@@ -1,38 +1,77 @@
-const Rango = {
-  name: "Rango",
-  type: "object",
-  properties: {
-    temperatura_max: {
-      type: "number",
-      description: "Temperatura máxima"
-    },
-    temperatura_min: {
-      type: "number",
-      description: "Temperatura mínima"
-    },
-    humedad_max: {
-      type: "number",
-      description: "Humedad máxima"
-    },
-    humedad_min: {
-      type: "number",
-      description: "Humedad mínima"
-    },
-    luminosidad_max: {
-      type: "number",
-      description: "Luminosidad máxima"
-    },
-    luminosidad_min: {
-      type: "number",
-      description: "Luminosidad mínima"
-    }
-  },
-  required: [
-    "temperatura_max",
-    "temperatura_min",
-    "humedad_max",
-    "humedad_min"
-  ]
-};
+import { db } from "../firebase";
+import {
+  collection,
+  getDocs,
+  addDoc,
+  doc,
+  getDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  where,
+  orderBy,
+} from "firebase/firestore";
 
-export default Rango;
+const collectionName = "sensores";
+const getCollection = () => collection(db, collectionName);
+
+export class Sensor {
+  /**
+   * Obtiene una lista de sensores, opcionalmente ordenada.
+   * @param {string|null} sortField Campo por el cual ordenar.
+   * @returns {Promise<Array<Object>>} Un array de objetos de sensor.
+   */
+  static async list(sortField = null) {
+    let q = getCollection();
+    if (sortField) {
+      q = query(q, orderBy(sortField));
+    }
+    const querySnapshot = await getDocs(q);
+    return querySnapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+  }
+
+  /**
+   * Crea un nuevo sensor.
+   * @param {Object} data Los datos del sensor a crear.
+   * @returns {Promise<string>} El ID del documento creado.
+   */
+  static async create(data) {
+    const docRef = await addDoc(getCollection(), data);
+    return docRef.id;
+  }
+
+  /**
+   * Obtiene un sensor por su ID.
+   * @param {string} id El ID del documento.
+   * @returns {Promise<Object|null>} El objeto del sensor o null si no se encuentra.
+   */
+  static async get(id) {
+    const docRef = doc(getCollection(), id);
+    const docSnap = await getDoc(docRef);
+    if (docSnap.exists()) {
+      return { id: docSnap.id, ...docSnap.data() };
+    }
+    return null;
+  }
+
+  /**
+   * Actualiza un sensor existente.
+   * @param {string} id El ID del documento a actualizar.
+   * @param {Object} data Los nuevos datos.
+   */
+  static async update(id, data) {
+    const docRef = doc(getCollection(), id);
+    await updateDoc(docRef, data);
+  }
+
+  /**
+   * Elimina un sensor.
+   * @param {string} id El ID del documento a eliminar.
+   */
+  static async delete(id) {
+    const docRef = doc(getCollection(), id);
+    await deleteDoc(docRef);
+  }
+}
+
+export default Sensor;

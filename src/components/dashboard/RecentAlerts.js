@@ -1,16 +1,16 @@
 import React from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "./components/ui/card";
-import { Badge } from "./components/ui/badge";
-import { Button } from "./components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
 import { 
   AlertTriangle, 
   Clock,
   ExternalLink
 } from "lucide-react";
-import { Skeleton } from "./components/ui/skeleton";
+import { Skeleton } from "../ui/skeleton";
 import { format } from "date-fns";
 import { Link } from "react-router-dom";
-import { createPageUrl } from "@/utils";
+import { createPageUrl } from "../../utils";
 
 const AlertCard = ({ alert }) => {
   const getSeverityColor = () => {

@@ -8,7 +8,7 @@ import {
   Leaf, // Changed from Seedling to Leaf
   BarChart3
 } from "lucide-react";
-import { Skeleton } from "./components/ui/skeleton";
+import { Skeleton } from "../ui/skeleton";
 
 const StatCard = ({ title, value, icon: Icon, color, trend, isLoading }) => (
   <Card className="relative overflow-hidden hover:shadow-lg transition-all duration-300">

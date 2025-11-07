@@ -1,15 +1,19 @@
 import React from "react";
-export function Skeleton({ width = "100%", height = 20 }) {
+import { cva } from "class-variance-authority";
+
+const skeletonVariants = cva(
+  "animate-pulse rounded-md bg-gray-200",
+  {
+    variants: {},
+    defaultVariants: {},
+  }
+);
+
+export function Skeleton({ className, ...props }) {
   return (
     <div
-      style={{
-        background: "#eee",
-        borderRadius: 4,
-        width,
-        height,
-        margin: "4px 0",
-        animation: "pulse 1.5s infinite"
-      }}
+      className={skeletonVariants({ className })}
+      {...props}
     />
   );
 }

@@ -13,7 +13,7 @@ import {
   Trash2,
   Ruler
 } from "lucide-react";
-import { Skeleton } from "./components/ui/skeleton";
+import { Skeleton } from "../ui/skeleton";
 
 const CultivoCard = ({ cultivo, onEdit, onDelete }) => {
   return (

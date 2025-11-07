@@ -1,7 +1,7 @@
 
 import React from "react";
-import { Button } from "./components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./components/ui/select";
+//import { Button } from "../ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { Filter } from "lucide-react";
 
 export default function CultivoFilters({ filters, onFilterChange, tiposCultivo }) {
